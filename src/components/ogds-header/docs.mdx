@@ -74,6 +74,8 @@ Add the boolean `icon` attribute to show a hamburger icon on the menu button, in
 Below the desktop breakpoint (64rem), the primary and secondary nav collapse into a `<dialog>` drawer that slides in from the right when the menu button is pressed. While the drawer is closed, the navbar has no vertical padding, so it's only as tall as the menu button. The navbar's height will be either the size of the menu button (by default, the `--ogds-size-touch-target` token) or the logo, whichever is taller.
 The backdrop, keyboard support, and focus-handling all come from the native `<dialog>`.
 
+The navbar and info row (if there is one) are flush (`row-gap: 0`) below desktop width. One upshot of this is that `--ogds-header-row-gap` is a desktop-only property.
+
 ## Full-bleed rows
 
 At desktop widths, `--ogds-header-navbar-background-color`, `--ogds-header-info-background-color`, and `--ogds-header-nav-primary-row-background-color` all paint edge-to-edge automatically. A background color fills the full viewport width while the row's own content stays inside the `--ogds-header-max-width` column, no extra markup or opt-in required.

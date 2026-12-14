@@ -258,6 +258,10 @@
 }
 
 @media (width < 64rem) {
+  .content {
+    row-gap: 0;
+  }
+
   .menu-btn {
     display: inline-flex;
   }
