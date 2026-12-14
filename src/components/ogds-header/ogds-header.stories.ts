@@ -362,7 +362,7 @@ export const MarylandFAMLIExample = {
     docs: {
       description: {
         story:
-          "Configuring `ogds-header` to reproduce the production header at [paidleave.maryland.gov](https://paidleave.maryland.gov/): a logo image, a primary nav with real section links (some with dropdowns, some without), and a secondary nav holding a registration CTA, a language link, and search. The `.usa-*` look-alike styles stand in for the USWDS buttons and search that the site uses.",
+          "Configuring `ogds-header` to reproduce the production header at [paidleave.maryland.gov](https://paidleave.maryland.gov/): a logo image, a primary nav with real section links (some with dropdowns, some without), and a secondary nav holding a registration CTA, a language link, and search. The `.famli-*` look-alike styles stand in for the USWDS buttons and search that the site uses.",
       },
     },
   },
