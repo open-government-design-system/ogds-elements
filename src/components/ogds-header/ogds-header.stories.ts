@@ -5,10 +5,63 @@ import "../ogds-accordion";
 import ComponentDocs from "./docs.mdx";
 import { getStorybookHelpers } from "@wc-toolkit/storybook-helpers";
 import type { Args } from "storybook/internal/csf";
+import searchIcon from "@uswds/uswds/img/usa-icons-bg/search--white.svg";
 
 const { args, argTypes, template } = getStorybookHelpers("ogds-header", {
   excludeCategories: ["methods"],
 });
+
+// Shared by every story so they all get the same type and content column
+// as the FAMLI example
+const exampleHeaderStyles = html`
+  <style>
+    ogds-header {
+      --ogds-header-font-family:
+        "Source Sans Pro Web", var(--ogds-font-family-helvetica);
+      --ogds-header-max-width: calc(
+        64rem - 2 * var(--ogds-header-padding-inline)
+      );
+      --ogds-header-padding-inline: 1rem;
+
+      ogds-primary-nav {
+        --ogds-primary-nav-font-family:
+          "Source Sans Pro Web", var(--ogds-font-family-helvetica);
+      }
+
+      [slot="logo"] img {
+        height: 4rem;
+        width: auto;
+      }
+    }
+
+    @media (width >= 64rem) {
+      ogds-header {
+        --ogds-header-padding-inline: 2rem;
+
+        ogds-primary-nav {
+          --ogds-primary-nav-font-size: var(--ogds-font-size-4, 0.9375rem);
+
+          > ul > li > a,
+          > ul > li > details > summary {
+            padding: var(--ogds-spacing-2, 1rem);
+          }
+        }
+      }
+    }
+
+    @media (width < 64rem) {
+      ogds-header {
+        [slot="logo"] img {
+          max-height: 2rem;
+        }
+
+        ogds-primary-nav details > ul {
+          font-size: var(--ogds-font-size-4, 0.9375rem);
+        }
+      }
+    }
+  </style>
+`;
 
 const searchStyles = html`
   <style>
@@ -20,7 +73,7 @@ const searchStyles = html`
       border: 1px solid var(--ogds-theme-color-base-dark);
       border-radius: 0;
       border-right: none;
-      font-family: var(--ogds-theme-button-font-family);
+      font-family: inherit;
       height: 2.5rem;
       padding-inline: var(--ogds-spacing-1);
     }
@@ -32,7 +85,7 @@ const searchStyles = html`
         var(--ogds-theme-button-border-radius) 0;
       color: var(--ogds-theme-button-text-color);
       cursor: pointer;
-      font-family: var(--ogds-theme-button-font-family);
+      font-family: inherit;
       font-weight: 700;
       height: 2.5rem;
       padding-inline: var(--ogds-spacing-105);
@@ -61,7 +114,7 @@ const secondaryLinksStyles = html`
 
     .example-secondary-links a {
       color: var(--ogds-theme-color-base);
-      font-family: var(--ogds-theme-button-font-family);
+      font-family: inherit;
       font-size: var(--ogds-theme-type-scale-2xs);
       text-decoration: none;
     }
@@ -171,12 +224,14 @@ export default {
   },
   argTypes,
   parameters: {
+    layout: "fullscreen",
     docs: {
       page: ComponentDocs,
     },
   },
   render: (args: Args) =>
-    html`${searchStyles} ${secondaryLinksStyles} ${template(args)}`,
+    html`${exampleHeaderStyles} ${searchStyles} ${secondaryLinksStyles}
+    ${template(args)}`,
 };
 
 export const Extended = {};
@@ -192,7 +247,6 @@ export const Basic = {
 export const FullBleed = {
   name: "Full-bleed rows",
   parameters: {
-    layout: "fullscreen",
     docs: {
       description: {
         story:
@@ -201,26 +255,32 @@ export const FullBleed = {
     },
   },
   render: () => html`
-    ${searchStyles} ${secondaryLinksStyles}
+    ${exampleHeaderStyles} ${searchStyles} ${secondaryLinksStyles}
     <style>
       body {
         background-color: var(--ogds-theme-color-base-lightest);
       }
 
       .full-bleed-example {
-        --ogds-header-max-width: 64rem;
         --ogds-header-nav-primary-row-background-color: var(
           --ogds-theme-color-primary-darker
         );
         --ogds-header-navbar-background-color: white;
-        --ogds-header-padding-inline: var(--ogds-spacing-2);
+      }
 
-        ogds-primary-nav {
-          --ogds-primary-nav-link-color: white;
-        }
+      /* Only the desktop primary row is dark; the drawer stays white */
+      @media (width >= 64rem) {
+        .full-bleed-example {
+          ogds-primary-nav {
+            --ogds-primary-nav-current-indicator-color: var(
+              --ogds-theme-color-primary-light
+            );
+            --ogds-primary-nav-link-color: white;
+          }
 
-        [slot="notifications"] {
-          color: white;
+          [slot="notifications"] {
+            color: white;
+          }
         }
       }
     </style>
@@ -241,6 +301,7 @@ export const FullBleed = {
 export const EmpXExample = {
   name: "State agency header with info section",
   render: (args: Args) => html`
+    ${exampleHeaderStyles}
     <style>
       .state-with-info-example {
         --ogds-header-nav-primary-row-background-color: #fff;
@@ -267,7 +328,6 @@ export const EmpXExample = {
         <img
           src="https://paidleave.maryland.gov/img/OsA2lxQa9u-400.webp"
           alt="Maryland FAMLI, Family and Medical Leave Insurance"
-          height="49"
         />
       </a>
       <div slot="info">
@@ -302,49 +362,90 @@ export const MarylandFAMLIExample = {
     docs: {
       description: {
         story:
-          "Configuring `ogds-header` to reproduce the production header at [paidleave.maryland.gov](https://paidleave.maryland.gov/): a logo image, a primary nav with real section links (some with dropdowns, some without), and a secondary nav holding a registration CTA, a language link, and search.",
+          "Configuring `ogds-header` to reproduce the production header at [paidleave.maryland.gov](https://paidleave.maryland.gov/): a logo image, a primary nav with real section links (some with dropdowns, some without), and a secondary nav holding a registration CTA, a language link, and search. The `.usa-*` look-alike styles stand in for the USWDS buttons and search that the site uses.",
       },
     },
   },
   // Like the empx example, needs to be a full hand-authored layout
   render: (args: Args) => html`
     <style>
-      .famli-register-button {
-        border-radius: var(--ogds-theme-button-border-radius);
-        box-shadow: inset 0 0 0 var(--ogds-theme-button-stroke-width)
-          var(--ogds-theme-button-stroke-color);
-        color: var(--ogds-theme-button-stroke-color);
-        display: inline-flex;
-        font-family: var(--ogds-theme-button-font-family);
-        font-weight: 700;
-        padding: var(--ogds-spacing-105) var(--ogds-spacing-205);
-        text-decoration: none;
+      .famli-example {
+        /*
+         * .grid-container is border-box, ogds-header's max-width excludes
+         * its padding, so subtract it to land on the same content column.
+         */
+        --ogds-header-font-family:
+          "Source Sans Pro Web", var(--ogds-font-family-helvetica);
+        --ogds-header-max-width: calc(
+          64rem - 2 * var(--ogds-header-padding-inline)
+        );
+        --ogds-header-navbar-background-color: var(
+          --ogds-theme-color-base-lightest
+        );
+        --ogds-header-padding-inline: 1rem;
+        --ogds-header-row-gap: 0;
+
+        /* Match the USWDS page text defaults instead of Storybook's */
+        -webkit-font-smoothing: auto;
+        font-feature-settings: "kern";
+        font-kerning: normal;
+        font-synthesis: weight style small-caps;
+        line-height: 1.15;
+        text-rendering: auto;
+
+        ogds-primary-nav {
+          --ogds-primary-nav-link-color: var(
+            --ogds-theme-color-base-dark,
+            #565c65
+          );
+          --ogds-primary-nav-font-family:
+            "Source Sans Pro Web", var(--ogds-font-family-helvetica);
+        }
+
+        [slot="logo"] img {
+          height: 4rem;
+          width: auto;
+        }
       }
 
-      .famli-register-button:hover {
-        box-shadow: inset 0 0 0 var(--ogds-theme-button-stroke-width)
-          var(--ogds-theme-color-primary-dark);
-        color: var(--ogds-theme-color-primary-dark);
+      .famli-button {
+        background-color: var(--ogds-theme-button-fill-color);
+        border: none;
+        border-radius: var(--ogds-theme-button-border-radius);
+        align-items: center;
+        color: var(--ogds-theme-button-text-color);
+        column-gap: var(--ogds-spacing-1);
+        cursor: pointer;
+        display: inline-flex;
+        font-family: "Source Sans Pro Web", var(--ogds-font-family-helvetica);
+        font-size: 1.06rem;
+        font-weight: 700;
+        line-height: 0.9;
+        justify-content: center;
+        padding: var(--ogds-spacing-105) var(--ogds-spacing-205);
+        text-align: center;
+        text-decoration: none;
+
+        &:hover {
+          background-color: var(--ogds-theme-color-primary-dark);
+        }
+      }
+
+      .famli-button--outline {
+        background-color: transparent;
+        box-shadow: inset 0 0 0 2px var(--ogds-theme-color-primary);
+        color: var(--ogds-theme-color-primary);
+
+        &:hover {
+          background-color: transparent;
+          box-shadow: inset 0 0 0 2px var(--ogds-theme-color-primary-dark);
+          color: var(--ogds-theme-color-primary-dark);
+        }
       }
 
       .famli-button-group {
         display: flex;
         gap: var(--ogds-spacing-1);
-      }
-
-      .famli-language-button {
-        background-color: var(--ogds-theme-button-fill-color);
-        border-radius: var(--ogds-theme-button-border-radius);
-        color: var(--ogds-theme-button-text-color);
-        display: inline-flex;
-        font-family: var(--ogds-theme-button-font-family);
-        font-weight: 700;
-        padding: var(--ogds-spacing-105) var(--ogds-spacing-205);
-        text-decoration: none;
-      }
-
-      .famli-language-button:hover {
-        background-color: var(--ogds-theme-color-primary-dark);
       }
 
       .famli-sr-only {
@@ -361,67 +462,157 @@ export const MarylandFAMLIExample = {
 
       .famli-search {
         display: flex;
+        width: 100%;
+
+        input[type="search"] {
+          appearance: none;
+          border: 1px solid var(--ogds-theme-color-base-dark);
+          border-radius: 0;
+          border-right: none;
+          box-sizing: border-box;
+          color: var(--ogds-theme-text-color);
+          font-family: "Source Sans Pro Web", var(--ogds-font-family-helvetica);
+          font-size: 1rem;
+          height: 2rem;
+          line-height: 1.3;
+          margin: 0;
+          max-width: 30rem;
+          padding: 0 var(--ogds-spacing-1);
+          width: 100%;
+        }
+
+        button {
+          border-radius: 0 var(--ogds-theme-button-border-radius)
+            var(--ogds-theme-button-border-radius) 0;
+          height: 2rem;
+          min-width: 3rem;
+          padding: 0 var(--ogds-spacing-105);
+
+          img {
+            display: block;
+            height: 1.5rem;
+            width: 1.5rem;
+          }
+        }
       }
 
-      .famli-search input[type="search"] {
-        border: 1px solid var(--ogds-theme-color-base-dark);
-        border-radius: 0;
-        border-right: none;
-        font-family: var(--ogds-theme-button-font-family);
-        height: 2.5rem;
-        padding-inline: var(--ogds-spacing-1);
+      @media (width < 1020px) {
+        .famli-button-group {
+          flex-direction: column;
+          gap: var(--ogds-spacing-2);
+        }
       }
 
-      .famli-search button {
-        background-color: var(--ogds-theme-button-fill-color);
-        border: none;
-        border-radius: 0 var(--ogds-theme-button-border-radius)
-          var(--ogds-theme-button-border-radius) 0;
-        color: var(--ogds-theme-button-text-color);
-        cursor: pointer;
-        font-family: var(--ogds-theme-button-font-family);
-        font-weight: 700;
-        height: 2.5rem;
-        padding-inline: var(--ogds-spacing-105);
-      }
-
-      .famli-search button:hover {
-        background-color: var(--ogds-theme-color-primary-dark);
-      }
-
-      .logged-out-example {
-        background-color: var(--ogds-theme-color-base-lightest);
-        --ogds-header-nav-primary-row-background-color: #fff;
-        --ogds-header-row-gap: 0;
-
-        [slot="logo"] {
+      @media (width >= 64rem) {
+        .famli-secondary-nav {
+          align-items: flex-end;
           display: flex;
-          min-height: 6rem;
-          align-items: center;
+          flex-direction: column;
+          font-size: 0.93rem;
+          min-width: calc(27ch + 3rem);
+        }
+
+        .famli-search {
+          margin-block-start: var(--ogds-spacing-1);
+        }
+
+        .famli-example {
+          --ogds-header-padding-inline: 2rem;
+
+          ogds-primary-nav {
+            --ogds-primary-nav-font-size: var(--ogds-font-size-4, 0.9375rem);
+
+            > ul > li > a,
+            > ul > li > details > summary {
+              padding: var(--ogds-spacing-2, 1rem);
+            }
+          }
+        }
+      }
+
+      @media (width < 64rem) {
+        .famli-example {
+          [slot="logo"] img {
+            max-height: 2rem;
+          }
+
+          &::part(menu-btn) {
+            font-size: var(--ogds-theme-type-scale-2xs, 0.875rem);
+            font-weight: 400;
+            padding-inline: var(--ogds-spacing-105, 0.75rem);
+            text-transform: uppercase;
+          }
+
+          &::part(nav-primary-row) {
+            padding-block-start: 0;
+          }
+
+          .famli-search {
+            margin-block-start: var(--ogds-spacing-2);
+          }
+
+          ogds-primary-nav {
+            > ul > li + li {
+              border-block-start: 1px solid
+                var(--ogds-primary-nav-submenu-divider-color);
+            }
+
+            > ul > li > a,
+            > ul > li > details > summary {
+              font-weight: 400;
+            }
+
+            > ul > li > a[aria-current="page"],
+            > ul > li > details > summary[aria-current="page"] {
+              color: var(--ogds-primary-nav-current-indicator-color);
+              font-weight: 700;
+            }
+
+            details > ul {
+              font-size: var(--ogds-font-size-4, 0.9375rem);
+              padding-block: 0;
+            }
+
+            details > ul a {
+              padding: var(--ogds-spacing-1, 0.5rem) 0;
+              padding-inline-start: var(--ogds-spacing-4, 2rem);
+            }
+          }
         }
       }
     </style>
 
-    <ogds-header variant=${args.variant} class="logged-out-example">
-      <a slot="logo" href="/">
-        <img
-          src="https://paidleave.maryland.gov/img/OsA2lxQa9u-400.webp"
-          alt="Maryland FAMLI, Family and Medical Leave Insurance"
-          height="49"
-        />
-      </a>
-
-      <div class="famli-button-group" slot="nav-secondary">
-        <a class="famli-register-button" href="javascript:void(0)"
-          >Register with FAMLI or sign in</a
-        >
-        <a class="famli-language-button" href="javascript:void(0)">Languages</a>
+    <ogds-header variant=${args.variant} class="famli-example">
+      <div slot="logo">
+        <a href="/">
+          <img
+            src="https://paidleave.maryland.gov/img/OsA2lxQa9u-1200.webp"
+            alt="Maryland FAMLI, Family and Medical Leave Insurance"
+            width="1200"
+            height="246"
+          />
+        </a>
       </div>
-      <form class="famli-search" slot="nav-secondary" role="search">
-        <label class="famli-sr-only" for="famli-search">Search</label>
-        <input id="famli-search" type="search" name="q" />
-        <button type="submit">Search</button>
-      </form>
+
+      <div class="famli-secondary-nav" slot="nav-secondary">
+        <div class="famli-button-group">
+          <a
+            class="famli-button famli-button--outline"
+            href="javascript:void(0)"
+            >Register with FAMLI or sign in</a
+          >
+          <a class="famli-button" href="javascript:void(0)">Languages</a>
+        </div>
+        <search>
+          <form class="famli-search" role="search">
+            <label class="famli-sr-only" for="famli-search">Search</label>
+            <input id="famli-search" type="search" name="q" />
+            <button class="famli-button" type="submit">
+              <img src=${searchIcon} alt="Search" />
+            </button>
+          </form>
+        </search>
+      </div>
 
       <ogds-primary-nav slot="nav-primary">
         <ul>
@@ -429,7 +620,7 @@ export const MarylandFAMLIExample = {
             <details>
               <summary>About the program</summary>
               <ul>
-                <li><a href="/about-the-program/">About the program</a></li>
+                <li><a href="/about-the-program/">Learn how FAMLI works</a></li>
                 <li>
                   <a href="/about-the-program/law-and-regulations/"
                     >Law and regulations</a
@@ -442,6 +633,9 @@ export const MarylandFAMLIExample = {
             <details>
               <summary>For employers</summary>
               <ul>
+                <li>
+                  <a href="/employers/">Employer requirements for FAMLI</a>
+                </li>
                 <li>
                   <a href="/employers/understand-employer-registration/"
                     >Understand employer registration</a
@@ -493,7 +687,7 @@ export const WorkerXExample = {
   },
   // Hand-authored markup for layout as above
   render: (args: Args) => html`
-    ${searchStyles}
+    ${exampleHeaderStyles} ${searchStyles}
     <style>
       .example-workerx-header {
         background-color: var(--ogds-theme-color-base-lightest);
@@ -502,7 +696,7 @@ export const WorkerXExample = {
 
       .example-account {
         color: var(--ogds-theme-text-color);
-        font-family: var(--ogds-theme-button-font-family);
+        font-family: inherit;
         font-size: var(--ogds-theme-type-scale-2xs);
       }
 
@@ -526,7 +720,6 @@ export const WorkerXExample = {
         <img
           src="https://paidleave.maryland.gov/img/OsA2lxQa9u-400.webp"
           alt="Maryland FAMLI, Family and Medical Leave Insurance"
-          height="49"
         />
       </a>
 
