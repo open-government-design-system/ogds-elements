@@ -85,7 +85,6 @@
   max-width: var(--ogds-header-max-width, none);
   padding-block: var(--ogds-spacing-05, 0.25rem);
   padding-inline: var(--ogds-header-padding-inline, 0);
-  width: 100%;
 }
 
 .nav-secondary {
