@@ -168,6 +168,11 @@
   cursor: pointer;
   flex: none;
   height: var(--ogds-size-touch-target, 2.5rem);
+  /* pull button into top padding, -0.75rem by default */
+  margin-block-start: calc(-1 * var(--ogds-spacing-105, 0.75rem));
+  margin-block-end: var(--ogds-spacing-2, 1rem);
+  /* pull button flush with the drawer's edge */
+  margin-inline-end: calc(-1 * var(--ogds-spacing-2, 1rem));
   width: var(--ogds-size-touch-target, 2.5rem);
 
   &::before {
