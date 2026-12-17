@@ -50,7 +50,7 @@ export default defineConfig({
   resolve: {
     alias: {
       // Resolve from project root even when config is in ./config
-      "@uswds/uswds": resolve(process.cwd(), "node_modules/@uswds/uswds/dist"),
+      "@ogds/uswds": resolve(process.cwd(), "node_modules/@ogds/uswds/dist"),
     },
   },
   css: {
@@ -66,7 +66,7 @@ export default defineConfig({
     },
     preprocessorOptions: {
       scss: {
-        additionalData: `@import "./node_modules/@uswds/uswds/packages";`,
+        additionalData: `@import "./node_modules/@ogds/uswds/packages";`,
       },
     },
   },

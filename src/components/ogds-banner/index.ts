@@ -7,9 +7,9 @@ import spacingTokens from "@ogds/tokens/styles/css/spacing.css";
 import breakpointTokens from "@ogds/tokens/styles/css/breakpoints.css";
 import styles from "./ogds-banner.css";
 
-import usFlagSmall from "@uswds/uswds/img/us_flag_small.png";
-import iconDotGov from "@uswds/uswds/img/icon-dot-gov.svg";
-import iconHttps from "@uswds/uswds/img/icon-https.svg";
+import usFlagSmall from "@ogds/uswds/img/us_flag_small.png";
+import iconDotGov from "@ogds/uswds/img/icon-dot-gov.svg";
+import iconHttps from "@ogds/uswds/img/icon-https.svg";
 import iconClose from "../../shared/icons/close.svg";
 import iconExpandMore from "../../shared/icons/expand_more.svg";
 import iconExpandLess from "../../shared/icons/expand_less.svg";
