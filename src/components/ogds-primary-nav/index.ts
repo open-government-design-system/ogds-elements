@@ -126,6 +126,7 @@ export class OgdsPrimaryNav extends LitElement {
 
     openSubmenu.open = false;
     openSubmenu.querySelector<HTMLElement>(":scope > summary")?.focus();
+    event.preventDefault();
     event.stopPropagation();
   };
 

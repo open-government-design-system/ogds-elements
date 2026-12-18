@@ -28,6 +28,29 @@ test.describe("ogds-header menu drawer", () => {
     await expect(menuButton).toHaveAttribute("aria-expanded", "false");
   });
 
+  test("<esc> closes an open submenu first, then closes the menu", async ({
+    page,
+  }) => {
+    const menuButton = page.getByRole("button", {
+      name: "Menu",
+      exact: true,
+    });
+    const submenuToggle = page.getByText("Benefits", { exact: true });
+    const details = page.locator("ogds-primary-nav details").first();
+
+    await menuButton.click();
+    await submenuToggle.click();
+    await expect(details).toHaveAttribute("open");
+
+    await page.keyboard.press("Escape");
+    await expect(details).not.toHaveAttribute("open");
+    await expect(submenuToggle).toBeFocused();
+    await expect(menuButton).toHaveAttribute("aria-expanded", "true");
+
+    await page.keyboard.press("Escape");
+    await expect(menuButton).toHaveAttribute("aria-expanded", "false");
+  });
+
   test("can be reopened after closing", async ({ page }) => {
     const menuButton = page.getByRole("button", {
       name: "Menu",
