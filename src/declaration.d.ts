@@ -39,47 +39,47 @@ declare module "*.jpeg" {
 }
 
 // USWDS specific module declarations
-declare module "@uswds/uswds/img/us_flag_small.png" {
+declare module "@ogds/uswds/img/us_flag_small.png" {
   const content: string;
   export default content;
 }
 
-declare module "@uswds/uswds/img/icon-dot-gov.svg" {
+declare module "@ogds/uswds/img/icon-dot-gov.svg" {
   const content: string;
   export default content;
 }
 
-declare module "@uswds/uswds/img/icon-https.svg" {
+declare module "@ogds/uswds/img/icon-https.svg" {
   const content: string;
   export default content;
 }
 
-declare module "@uswds/uswds/img/usa-icons/close.svg" {
+declare module "@ogds/uswds/img/usa-icons/close.svg" {
   const content: string;
   export default content;
 }
 
-declare module "@uswds/uswds/img/usa-icons/expand_more.svg" {
+declare module "@ogds/uswds/img/usa-icons/expand_more.svg" {
   const content: string;
   export default content;
 }
 
-declare module "@uswds/uswds/img/usa-icons/expand_less.svg" {
+declare module "@ogds/uswds/img/usa-icons/expand_less.svg" {
   const content: string;
   export default content;
 }
 
-declare module "@uswds/uswds/img/usa-icons/lock.svg" {
+declare module "@ogds/uswds/img/usa-icons/lock.svg" {
   const content: string;
   export default content;
 }
 
-declare module "@uswds/uswds/img/usa-icons-bg/search--white.svg" {
+declare module "@ogds/uswds/img/usa-icons-bg/search--white.svg" {
   const content: string;
   export default content;
 }
 
-declare module "@uswds/uswds/scss/stylesheets/packages/_usa-banner.scss?inline" {
+declare module "@ogds/uswds/scss/stylesheets/packages/_usa-banner.scss?inline" {
   const content: string;
   export default content;
 }
