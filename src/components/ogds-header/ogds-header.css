@@ -85,7 +85,6 @@
   max-width: var(--ogds-header-max-width, none);
   padding-block: var(--ogds-spacing-05, 0.25rem);
   padding-inline: var(--ogds-header-padding-inline, 0);
-  width: 100%;
 }
 
 .nav-secondary {
@@ -169,6 +168,13 @@
   cursor: pointer;
   flex: none;
   height: var(--ogds-size-touch-target, 2.5rem);
+  margin-block-end: var(--ogds-spacing-2, 1rem);
+
+  /* pull button into top padding, -0.75rem by default */
+  margin-block-start: calc(-1 * var(--ogds-spacing-105, 0.75rem));
+
+  /* pull button flush with the drawer's edge */
+  margin-inline-end: calc(-1 * var(--ogds-spacing-2, 1rem));
   width: var(--ogds-size-touch-target, 2.5rem);
 
   &::before {
@@ -258,6 +264,10 @@
 }
 
 @media (width < 64rem) {
+  .content {
+    row-gap: 0;
+  }
+
   .menu-btn {
     display: inline-flex;
   }
@@ -315,6 +325,10 @@
     padding-inline: 0;
     padding-inline-end: var(--_ogds-header-gutter);
     width: auto;
+  }
+
+  .primary-row > .nav-secondary + .primary-row-inner {
+    padding-inline-start: var(--ogds-spacing-2, 1rem);
   }
 }
 

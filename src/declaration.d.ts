@@ -74,6 +74,11 @@ declare module "@ogds/uswds/img/usa-icons/lock.svg" {
   export default content;
 }
 
+declare module "@ogds/uswds/img/usa-icons-bg/search--white.svg" {
+  const content: string;
+  export default content;
+}
+
 declare module "@ogds/uswds/scss/stylesheets/packages/_usa-banner.scss?inline" {
   const content: string;
   export default content;

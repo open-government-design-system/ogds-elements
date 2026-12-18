@@ -41,7 +41,7 @@ const localStyles = css`
  * @cssprop --ogds-header-icon-menu-size - Height and width of the menu button's icon.
  * @cssprop --ogds-header-max-width - Max width of the header's content column, centered with auto margins (like a USWDS .grid-container). Unset by default, so content spans the full width of the host. Sizing matches .grid-container's convention: the column itself is max-width wide, and --ogds-header-padding-inline is added outside that (rendered width caps at max-width + 2 * padding-inline) — so reuse the same max-width value you use for a page's .grid-container to align this header with it.
  * @cssprop --ogds-header-padding-inline - Horizontal gutter applied alongside --ogds-header-max-width. Unset by default.
- * @cssprop --ogds-header-row-gap - Vertical gap between the rows of the header (logo/secondary nav, info, and primary nav).
+ * @cssprop --ogds-header-row-gap - Vertical gap between the rows of the header (logo/secondary nav, info, and primary nav) at desktop widths. Below the desktop breakpoint the rows have no gap.
  *
  * @attr icon - Optional. When present, shows a hamburger icon on the menu button (in addition to its "Menu" label).
  *
