@@ -11,3 +11,4 @@ Fix several ogds-primary-nav and ogds-header layout issues found while integrati
 - ogds-header: below the desktop breakpoint, there's no longer a gap between rows (e.g. between the navbar and the info row). `--ogds-header-row-gap` now only applies at desktop widths.
 - ogds-header: below the desktop breakpoint, the menu button is now always flush with the viewport edge.
 - ogds-header: the info row no longer overflows the viewport horizontally when `--ogds-header-max-width` is wider than the viewport.
+- ogds-primary-nav: pressing Escape with a submenu open now only closes that submenu. Inside the `ogds-header` drawer, it no longer also closes the drawer; a second Escape does that.
