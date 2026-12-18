@@ -19,6 +19,7 @@ const config = {
       },
     },
     "@storybook/addon-a11y",
+    "@storybook/addon-vitest",
     "storybook-addon-tag-badges",
     "storybook/viewport",
   ],
@@ -27,6 +28,7 @@ const config = {
     options: {},
   },
   core: {
+    disableTelemetry: true,
     builder: {
       name: "@storybook/builder-vite",
       options: {

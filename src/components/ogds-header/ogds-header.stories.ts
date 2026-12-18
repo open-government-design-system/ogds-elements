@@ -5,7 +5,7 @@ import "../ogds-accordion";
 import ComponentDocs from "./docs.mdx";
 import { getStorybookHelpers } from "@wc-toolkit/storybook-helpers";
 import type { Args } from "storybook/internal/csf";
-import searchIcon from "@uswds/uswds/img/usa-icons-bg/search--white.svg";
+import searchIcon from "@ogds/uswds/img/usa-icons-bg/search--white.svg";
 
 const { args, argTypes, template } = getStorybookHelpers("ogds-header", {
   excludeCategories: ["methods"],
