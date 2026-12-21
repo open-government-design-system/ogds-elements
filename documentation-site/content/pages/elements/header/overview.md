@@ -3,7 +3,6 @@ layout: layouts/element-page.njk
 title: Header Overview
 permalink: /elements/header/
 eleventyNavigation:
-    key: Header Overview
     parent: Header
     order: 2
 description: A header helps users identify where they are and provides a quick, organized way to reach the main sections of a website.

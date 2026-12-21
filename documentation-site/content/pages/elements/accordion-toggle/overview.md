@@ -3,7 +3,6 @@ layout: layouts/element-page.njk
 title: Accordion Toggle Overview
 permalink: /elements/accordion/accordion-toggle/
 eleventyNavigation:
-    key: Accordion Toggle Overview
     parent: Accordion Toggle
     order: 1
 description: The accordion toggle provides a single button to expand or collapse all panels in an associated accordion.

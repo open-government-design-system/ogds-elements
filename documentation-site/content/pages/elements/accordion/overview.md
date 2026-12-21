@@ -3,7 +3,6 @@ layout: layouts/element-page.njk
 title: Accordion Overview
 permalink: /elements/accordion/
 eleventyNavigation:
-    key: Accordion Overview
     parent: Accordion
     order: 2
 description: Accordions show and hide sections of related content on a page.

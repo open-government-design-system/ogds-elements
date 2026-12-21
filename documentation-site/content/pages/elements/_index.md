@@ -2,8 +2,6 @@
 layout: layouts/page.njk
 title: OGDS Elements
 permalink: /elements/
-eleventyNavigation:
-    key: Elements
 description: The Open Government Design System (OGDS) Elements project is a complement to and reimagining of the United States Web Design System (USWDS).
 ---
 

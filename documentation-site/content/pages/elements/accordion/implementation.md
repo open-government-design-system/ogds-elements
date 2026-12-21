@@ -3,7 +3,6 @@ layout: layouts/element-page.njk
 title: Using the Accordion
 permalink: /elements/accordion/using/
 eleventyNavigation:
-    key: Using the Accordion
     parent: Accordion
     order: 2
 description: How to integrate the Accordion component in your codebase.
