@@ -84,7 +84,16 @@ At desktop widths, `--ogds-header-navbar-background-color`, `--ogds-header-info-
 
 ## Sizing model
 
-`--ogds-header-max-width` matches the [`content-box`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing) convention of a USWDS `.grid-container`: the content column itself is `max-width` wide, and `--ogds-header-padding-inline` is added _outside_ that (so the rendered width caps at `max-width + 2 * padding-inline`). Reuse the same `max-width` value you use for your page's `.grid-container` to line the two up exactly, with no extra math. Refer to the [USWDS documentation](https://designsystem.digital.gov/utilities/layout-grid/) for `grid-container` widths.
+`--ogds-header-max-width` and `--ogds-header-padding-inline` work like a USWDS `.grid-container`'s `max-width` and `padding`. USWDS sizes everything as [`border-box`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing), so the padding is included in `max-width`, and the content column is `max-width - 2 * padding-inline` wide. Use the same values as your page's `.grid-container` to line the two up exactly. For example, a default `.grid-container` at desktop width is `64rem` wide with `2rem` of padding. They're unset by default, but if there were defaults, they would be:
+
+```css
+ogds-header {
+  --ogds-header-max-width: 64rem;
+  --ogds-header-padding-inline: 2rem;
+}
+```
+
+Refer to the [USWDS documentation](https://designsystem.digital.gov/utilities/layout-grid/) for `grid-container` widths.
 
 ---
 
