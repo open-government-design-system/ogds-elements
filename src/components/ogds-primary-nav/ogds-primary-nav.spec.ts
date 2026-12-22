@@ -197,6 +197,40 @@ describe("keyboard", () => {
     expect(first.open).toBe(true);
     expect(document.activeElement).toBe(second.querySelector("summary"));
   });
+
+  it("keeps the nav drawer open when <esc> is pressed with a submenu open", async () => {
+    const el = mount(
+      `<ogds-primary-nav>${examplePrimaryNavigation}</ogds-primary-nav>`,
+    );
+    await el.updateComplete;
+    const details = el.querySelector("details") as HTMLDetailsElement;
+    details.open = true;
+    const event = new KeyboardEvent("keydown", {
+      key: "Escape",
+      bubbles: true,
+      cancelable: true,
+    });
+
+    el.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(true);
+  });
+
+  it("Closes the nav drawer when <esc> is pressed and no nav drawer is open", async () => {
+    const el = mount(
+      `<ogds-primary-nav>${examplePrimaryNavigation}</ogds-primary-nav>`,
+    );
+    await el.updateComplete;
+    const event = new KeyboardEvent("keydown", {
+      key: "Escape",
+      bubbles: true,
+      cancelable: true,
+    });
+
+    el.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(false);
+  });
 });
 
 describe("stylesheet adoption", () => {
