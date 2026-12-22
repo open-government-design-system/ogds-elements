@@ -106,11 +106,7 @@
       content: "";
     }
 
-    > ul
-      > li:has(
-        > a:hover:not([aria-current="page"]),
-        > details:not([open]) > summary:hover:not([aria-current="page"])
-      ) {
+    > ul > li:has(> a:hover, > details:not([open]) > summary:hover) {
       background-color: var(--ogds-primary-nav-link-hover-background-color);
     }
 
@@ -196,10 +192,7 @@
           margin-inline-start: calc(-1 * var(--ogds-spacing-2, 1rem));
         }
 
-        &:has(
-          > a:hover:not([aria-current="page"]),
-          > details:not([open]) > summary:hover:not([aria-current="page"])
-        ) {
+        &:has(> a:hover, > details:not([open]) > summary:hover) {
           background-color: transparent;
         }
 
