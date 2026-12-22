@@ -25,18 +25,19 @@
   --_ogds-header-max-width-or-100pct: var(--ogds-header-max-width, 100%);
 
   /*
-   * Private (not a documented @cssprop 🤫): the distance
-   * from this row's own edge to where a centered column of
-   * --ogds-header-max-width would sit. Workaround for rows that
-   * share physical space with a sibling (.navbar-row-inner and
+   * Private (not a documented @cssprop 🤫): the distance from this row's
+   * own edge to where the content of a centered, `border-box` column of
+   * `--ogds-header-max-width` would start. The calc is the column's padding 
+   * plus half of whatever width is left over beside it. Workaround for rows
+   * that share physical space with a sibling (.navbar-row-inner and
    * .nav-secondary, when they're on the same row. See the
    * @media (width >= 64rem) block below). A row that gets the whole width
    * to itself just uses max-width + margin: auto + padding-inline
    * directly (see e.g. .info-row-inner, .primary-row-inner).
    */
-  --_ogds-header-gutter: max(
-    var(--ogds-header-padding-inline, 0),
-    calc((100% - min(100%, var(--_ogds-header-max-width-or-100pct))) / 2)
+  --_ogds-header-gutter: calc(
+    var(--ogds-header-padding-inline, 0px) +
+      (100% - min(100%, var(--_ogds-header-max-width-or-100pct))) / 2
   );
 
   display: block;
@@ -62,7 +63,6 @@
 
 .navbar-row-inner {
   align-items: center;
-  box-sizing: content-box;
   display: flex;
   gap: var(--ogds-spacing-2, 1rem);
   justify-content: space-between;
@@ -79,7 +79,6 @@
 }
 
 .info-row-inner {
-  box-sizing: content-box;
   font-size: var(--ogds-theme-type-scale-2xs, 0.875rem);
   margin-inline: auto;
   max-width: var(--ogds-header-max-width, none);
@@ -113,7 +112,6 @@
 
 .primary-row-inner {
   align-items: center;
-  box-sizing: content-box;
   display: flex;
   gap: var(--ogds-spacing-2, 1rem);
   justify-content: space-between;

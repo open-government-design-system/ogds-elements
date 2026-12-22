@@ -18,9 +18,7 @@ const exampleHeaderStyles = html`
     ogds-header {
       --ogds-header-font-family:
         "Source Sans Pro Web", var(--ogds-font-family-helvetica);
-      --ogds-header-max-width: calc(
-        64rem - 2 * var(--ogds-header-padding-inline)
-      );
+      --ogds-header-max-width: 64rem;
       --ogds-header-padding-inline: 1rem;
 
       ogds-primary-nav {
@@ -370,15 +368,9 @@ export const MarylandFAMLIExample = {
   render: (args: Args) => html`
     <style>
       .famli-example {
-        /*
-         * .grid-container is border-box, ogds-header's max-width excludes
-         * its padding, so subtract it to land on the same content column.
-         */
         --ogds-header-font-family:
           "Source Sans Pro Web", var(--ogds-font-family-helvetica);
-        --ogds-header-max-width: calc(
-          64rem - 2 * var(--ogds-header-padding-inline)
-        );
+        --ogds-header-max-width: 64rem;
         --ogds-header-navbar-background-color: var(
           --ogds-theme-color-base-lightest
         );
