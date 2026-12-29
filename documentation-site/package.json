@@ -19,7 +19,7 @@
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
     "@ogds/elements": "file:..",
     "@ogds/tokens": "^1.0.0-alpha",
-    "@uswds/uswds": "3.14.0",
+    "@ogds/uswds": "3.14.0",
     "prettier": "^3.9.10",
     "vite": "^8.3.4"
   }
