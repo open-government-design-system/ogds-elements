@@ -14,7 +14,7 @@
     "build-ghpages": "npm run build:elements && eleventy --pathprefix=ogds-elements"
   },
   "dependencies": {
-    "@11ty/eleventy": "^3.1.7",
+    "@11ty/eleventy": "^3.2.0",
     "@11ty/eleventy-navigation": "^1.0.5",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
     "@ogds/elements": "file:..",
