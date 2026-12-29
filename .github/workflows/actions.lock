@@ -33,7 +33,7 @@ workflows:
         - 'actions/cache@v6'
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7'
-        - 'changesets/action@v2.1.2'
+        - 'changesets/action@v2.2.0'
     '.github/workflows/ui-test.yml':
         - 'actions/cache@v6'
         - 'actions/checkout@v7.0.1'
@@ -86,9 +86,9 @@ dependencies:
         repo_id: 496012378
         uses:
             - 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a'
-    'changesets/action@v2.1.2':
-        ref: 'v2.1.2'
-        commit: 'sha1-ae32849d5ba541f9ae29e40e22a623bc13562f51'
+    'changesets/action@v2.2.0':
+        ref: 'v2.2.0'
+        commit: 'sha1-8e7ff653316c02f4d48119ea3c54515d9625d65a'
         owner_id: 51163350
         repo_id: 202093906
     'cloudflare/wrangler-action@v4.1.3':
